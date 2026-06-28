@@ -65,7 +65,6 @@ public class QuizManager : MonoBehaviour
     [Header("Overlay Modal (cobre a tela e fecha ao clicar fora)")]
     public Button botaoOverlayModal;
 
-    // (opcional) compatibilidade se você já tinha overlay só da dica
     [Header("Opcional/Legado")]
     public Button botaoOverlayFecharDica;
 
@@ -77,7 +76,6 @@ public class QuizManager : MonoBehaviour
     private bool duasChancesAtivoNestaPergunta = false;
     private int cliquesNestaPergunta = 0;
 
-    // --- CONTROLE DE MODAL ---
     private GameObject painelModalAtual = null;
     private bool modalAtualPausouJogo = false;
 
@@ -117,7 +115,6 @@ public class QuizManager : MonoBehaviour
             return;
         }
 
-        // Garante painéis fechados
         FecharTodosOsPaineisSemDespausar();
         ConfigurarOverlayModal();
 
@@ -160,7 +157,7 @@ public class QuizManager : MonoBehaviour
         {
             overlay.gameObject.SetActive(false);
             overlay.onClick.RemoveAllListeners();
-            overlay.onClick.AddListener(FecharModalAtual); // ✅ clique fora fecha o painel aberto
+            overlay.onClick.AddListener(FecharModalAtual);
         }
     }
 
@@ -168,7 +165,6 @@ public class QuizManager : MonoBehaviour
     {
         if (painel == null) return;
 
-        // Se já tem outro painel aberto, fecha antes
         if (TemModalAberto) FecharModalAtual();
 
         painelModalAtual = painel;
@@ -180,7 +176,6 @@ public class QuizManager : MonoBehaviour
             tempoInicioPausa = Time.time;
         }
 
-        // Fecha tudo por segurança e abre só o painel desejado
         FecharTodosOsPaineisSemDespausar();
         painel.SetActive(true);
 
@@ -197,10 +192,8 @@ public class QuizManager : MonoBehaviour
             return;
         }
 
-        // Fecha todos os painéis (garante que nada fica “vazando”)
         FecharTodosOsPaineisSemDespausar();
 
-        // Despausa se este modal pausou
         if (modalAtualPausouJogo && jogoPausado)
         {
             tempoPausadoAcumulado += Time.time - tempoInicioPausa;
@@ -252,7 +245,6 @@ public class QuizManager : MonoBehaviour
 
     void CarregarProximaPergunta()
     {
-        // ✅ garante que nenhum painel fica aberto passando de pergunta
         if (TemModalAberto) FecharModalAtual();
 
         poderUsadoNestaPergunta = false;
@@ -295,7 +287,6 @@ public class QuizManager : MonoBehaviour
 
     public void RespostaSelecionada(int indiceDoBotao)
     {
-        // ✅ se tem painel aberto, não permite responder
         if (TemModalAberto) return;
 
         StartCoroutine(ProcessarRespostaCoroutine(indiceDoBotao));
@@ -418,7 +409,6 @@ public class QuizManager : MonoBehaviour
 
         textoDica.text = perguntaAtual.dica;
 
-        // ✅ dica vira modal: bloqueia fora + fecha clicando fora
         AbrirModal(painelDica, false);
     }
 
@@ -489,7 +479,6 @@ public class QuizManager : MonoBehaviour
         }
     }
 
-    // ✅ TODOS os painéis de confirmação viram “modais” com overlay
     public void MostrarConfirmacaoSair() { if (!jogoEmAndamento) return; AbrirModal(painelConfirmacaoSair, true); }
     public void MostrarConfirmacaoReiniciar() { if (!jogoEmAndamento) return; AbrirModal(painelConfirmacaoReiniciar, true); }
     public void MostrarConfirmacaoDica() { if (!jogoEmAndamento) return; AbrirModal(painelConfirmacaoDica, true); }

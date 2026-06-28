@@ -64,7 +64,6 @@ public class SplashManager : MonoBehaviour
 
         bool dadosCarregadosComSucesso = await carregamentoTask;
 
-        // --- ALTERAÇÃO AQUI: Voltamos a usar SceneManager.LoadScene ---
         if (dadosCarregadosComSucesso)
         {
             SceneManager.LoadScene("CenaMenu");
@@ -75,7 +74,6 @@ public class SplashManager : MonoBehaviour
         }
     }
 
-    // A lógica de fade para os painéis continua a mesma
     public void OnSobreNosButtonClick()
     {
         painelBotoesPrincipais.SetActive(false);
@@ -122,15 +120,12 @@ public class SplashManager : MonoBehaviour
     {
         if (auth != null && auth.CurrentUser != null)
         {
-            // 1) Carrega todos os dados do jogador (moedas, vidas, etc.)
             bool carregou = await PlayerDataManager.Instance.CarregarDadosDoFirebase();
             if (!carregou)
                 return false;
 
-            // 2) Já faz aqui a verificação / reset diário das vidas
             await PlayerDataManager.Instance.CheckAndResetDailyLives();
 
-            // 3) Se chegou aqui, está tudo pronto para o Menu
             return true;
         }
 

@@ -19,10 +19,8 @@ public class ExplanationManager : MonoBehaviour
 
     public Button botaoProximaPagina;
 
-    // ✅ NOVO: botão de voltar página
     public Button botaoPaginaAnterior;
 
-    // Esse é o botão que você já tinha (na última página vai para o feedback)
     public Button botaoRetornar;
 
     private List<string> paginas;
@@ -99,15 +97,12 @@ public class ExplanationManager : MonoBehaviour
         bool ultimaPagina = (paginaAtual >= paginas.Count - 1);
         bool temAnterior = (paginaAtual > 0);
 
-        // Próxima só aparece se NÃO for a última
         if (botaoProximaPagina != null)
             botaoProximaPagina.gameObject.SetActive(!ultimaPagina);
 
-        // ✅ Voltar só aparece se houver página anterior
         if (botaoPaginaAnterior != null)
             botaoPaginaAnterior.gameObject.SetActive(temAnterior);
 
-        // Retornar (ir para o feedback) só aparece na última página (mantém seu comportamento atual)
         if (botaoRetornar != null)
             botaoRetornar.gameObject.SetActive(ultimaPagina);
     }
@@ -151,7 +146,6 @@ public class ExplanationManager : MonoBehaviour
         }
     }
 
-    // página anterior
     public void PaginaAnterior()
     {
         if (paginaAtual > 0)

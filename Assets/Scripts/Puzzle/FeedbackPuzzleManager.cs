@@ -29,7 +29,7 @@ public class FeedbackPuzzleManager : MonoBehaviour
 
     [Header("Navegação - Retornar (PUZZLE)")]
     [SerializeField] private string cenaNiveis = "CenaNiveis";
-    [SerializeField] private ModoDeJogoData modoPuzzleData; // <- arraste aqui o ScriptableObject do Puzzle
+    [SerializeField] private ModoDeJogoData modoPuzzleData;
 
     private string ultimaCenaJogada;
 

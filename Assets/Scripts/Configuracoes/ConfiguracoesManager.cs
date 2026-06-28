@@ -39,7 +39,6 @@ public class ConfiguracoesManager : MonoBehaviour
         mainMixer.SetFloat("SFXVolume", volumeEmDB);
         PlayerPrefs.SetFloat("SFXVolume", volume);
 
-        // Atualiza o ícone com base no volume
         if (sfxIcon != null)
         {
             sfxIcon.sprite = (volume > 0.001f) ? sfxOnSprite : sfxOffSprite;
@@ -52,7 +51,6 @@ public class ConfiguracoesManager : MonoBehaviour
         mainMixer.SetFloat("BGMVolume", volumeEmDB);
         PlayerPrefs.SetFloat("BGMVolume", volume);
 
-        // Atualiza o ícone com base no volume
         if (bgmIcon != null)
         {
             bgmIcon.sprite = (volume > 0.001f) ? bgmOnSprite : bgmOffSprite;
@@ -61,7 +59,6 @@ public class ConfiguracoesManager : MonoBehaviour
 
     public void ToggleSFXMute()
     {
-        // Se o volume atual é maior que zero, silencia. Senão, restaura para 75%.
         if (sfxSlider.value > 0.001f)
         {
             sfxSlider.value = 0f;
@@ -70,7 +67,6 @@ public class ConfiguracoesManager : MonoBehaviour
         {
             sfxSlider.value = 0.50f;
         }
-        // Mover o slider já chama SetSFXVolume e atualiza tudo automaticamente.
     }
 
     public void ToggleBGMMute()
@@ -83,7 +79,6 @@ public class ConfiguracoesManager : MonoBehaviour
         {
             bgmSlider.value = 0.50f;
         }
-        // Mover o slider já chama SetBGMVolume e atualiza tudo automaticamente.
     }
 
     public void Salvar()
@@ -117,7 +112,6 @@ public class ConfiguracoesManager : MonoBehaviour
     
     public void AbrirRanking()
     {
-        // Define a aba padrão (Quiz) para abrir
         RankingState.TabParaAbrir = RankingTab.Quiz;
         SceneManager.LoadScene("CenaRanking");
     }

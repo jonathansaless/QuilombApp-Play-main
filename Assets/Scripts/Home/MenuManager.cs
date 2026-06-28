@@ -24,24 +24,20 @@ public class MenuManager : MonoBehaviour
 
     void Start()
     {
-        // Garante que a UI esteja invisível desde o início
         if (menuCanvasGroup != null)
         {
             menuCanvasGroup.alpha = 0;
             menuCanvasGroup.interactable = false;
         }
 
-        // Verifica se os dados do jogador existem, senão volta para o Login
         if (PlayerDataManager.Instance == null || PlayerDataManager.Instance.Dados == null)
         {
             SceneManager.LoadScene("CenaLogin");
             return;
         }
 
-        // Aqui só usamos os dados que já foram carregados e ajustados no Splash
         AtualizarNavBar();
 
-        // Torna a UI visível já com vidas e moedas corretas
         if (menuCanvasGroup != null)
         {
             menuCanvasGroup.alpha = 1;
@@ -74,7 +70,7 @@ public class MenuManager : MonoBehaviour
             return;
         }
         GameDataHolder.ModoDeJogoParaCarregar = modoQuizData;
-        SceneManager.LoadScene("CenaNiveis"); // O nome da sua cena de seleção de níveis
+        SceneManager.LoadScene("CenaNiveis");
     }
 
     public void IniciarQuebraCabeca()
@@ -106,7 +102,6 @@ public class MenuManager : MonoBehaviour
 
     public void AbrirRanking()
     {
-        // Define a aba padrão (Quiz) para abrir
         RankingState.TabParaAbrir = RankingTab.Quiz;
         SceneManager.LoadScene("CenaRanking");
     }

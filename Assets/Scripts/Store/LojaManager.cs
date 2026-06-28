@@ -5,12 +5,11 @@ using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
-// Uma classe auxiliar para organizar os dados dos poderes no Inspector da Unity.
-// [System.Serializable] permite que ela apareça no Inspector.
+
 [System.Serializable]
 public class PoderLojaData
 {
-    public string nomeDoPoder; // Deve ser "Dica", "5050", ou "DuasChances"
+    public string nomeDoPoder;
     public Sprite iconePoder;
     public int preco;
 }
@@ -66,7 +65,6 @@ public class LojaManager : MonoBehaviour
             iconeAvatarJogador.sprite = spriteEquipado;
         }
 
-        // Atualiza a quantidade de poderes na NavBar
         textoQtdDica.text = dados.QuantidadeDica.ToString();
         textoQtdDuasChances.text = dados.QuantidadeDuasChances.ToString();
         textoQtd5050.text = dados.Quantidade5050.ToString();
@@ -75,20 +73,17 @@ public class LojaManager : MonoBehaviour
     
     void PopularLoja()
     {
-        // Limpa itens antigos para evitar duplicação ao reentrar na cena
         foreach (Transform child in conteudoScroll)
         {
             Destroy(child.gameObject);
         }
 
-        // --- TÍTULO DOS AVATARES ---
         if (cabecalhoPrefab != null)
         {
             GameObject cabecalhoAvatares = Instantiate(cabecalhoPrefab, conteudoScroll);
             cabecalhoAvatares.transform.Find("Texto").GetComponent<TextMeshProUGUI>().text = "AVATARES";
         }
 
-        // --- ITENS DE AVATARES ---
         foreach (ItemLoja_AvatarData avatarData in avatarDatabase.todosOsAvatares)
         {
             GameObject itemObj = Instantiate(itemAvatarPrefab, conteudoScroll);
@@ -120,14 +115,12 @@ public class LojaManager : MonoBehaviour
             }
         }
 
-        // --- TÍTULO DOS PODERES ---
         if (cabecalhoPrefab != null)
         {
             GameObject cabecalhoPoderes = Instantiate(cabecalhoPrefab, conteudoScroll);
             cabecalhoPoderes.transform.Find("Texto").GetComponent<TextMeshProUGUI>().text = "PODERES";
         }
 
-        // --- ITENS DE PODERES ---
         foreach (PoderLojaData poderData in poderesParaVenda)
         {
             GameObject itemObj = Instantiate(itemPoderPrefab, conteudoScroll);
@@ -150,13 +143,11 @@ public class LojaManager : MonoBehaviour
         int custo = avatarData.preco;
         if (PlayerDataManager.Instance.Dados.Moedas >= custo)
         {
-            // Altera os dados apenas no cache local
             PlayerDataManager.Instance.Dados.Moedas -= custo;
             PlayerDataManager.Instance.Dados.AvataresPossuidos.Add(avatarData.avatarID);
             
             Debug.Log($"Avatar {avatarData.avatarID} comprado localmente!");
 
-            // Atualiza a UI para refletir a compra
             AtualizarUI();
             botao.interactable = false;
             botao.transform.Find("TextoComprar").GetComponent<TextMeshProUGUI>().text = "ADQUIRIDO";
@@ -176,7 +167,6 @@ public class LojaManager : MonoBehaviour
     {
         if (PlayerDataManager.Instance.Dados.Moedas >= poderData.preco)
         {
-            // Altera os dados apenas no cache local
             PlayerDataManager.Instance.Dados.Moedas -= poderData.preco;
             
             switch (poderData.nomeDoPoder)
@@ -194,7 +184,6 @@ public class LojaManager : MonoBehaviour
 
             Debug.Log($"Poder '{poderData.nomeDoPoder}' comprado localmente!");
             
-            // Atualiza a UI para mostrar a nova quantidade de moedas e poderes
             AtualizarUI(); 
             StartCoroutine(MostrarFeedbackCompra());
         }
@@ -210,7 +199,6 @@ public class LojaManager : MonoBehaviour
         if (painelFeedbackCompra != null)
             painelFeedbackCompra.SetActive(true);
 
-        // Espera por 1 segundo
         yield return new WaitForSeconds(1f);
 
         if (painelFeedbackCompra != null)
@@ -222,7 +210,6 @@ public class LojaManager : MonoBehaviour
         if (painelMoedasInsuficientes != null)
             painelMoedasInsuficientes.SetActive(true);
 
-        // Espera por 1.5 segundos (um pouco mais para o jogador ler)
         yield return new WaitForSeconds(1.5f);
 
         if (painelMoedasInsuficientes != null)
@@ -231,7 +218,6 @@ public class LojaManager : MonoBehaviour
 
     public void AbrirMenu()
     {
-        // Salva todos os dados na nuvem ANTES de sair da loja
         Debug.Log("Salvando dados na nuvem...");
         PlayerDataManager.Instance.SalvarDadosNoFirebase();
         

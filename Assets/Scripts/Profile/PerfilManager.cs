@@ -65,10 +65,8 @@ public class PerfilManager : MonoBehaviour
             GameObject itemObj = Instantiate(itemSeletorAvatarPrefab, gridContainer);
             
 
-            // Procura a imagem no filho "IconeAvatar"
             GameObject mask = itemObj.transform.Find("Mask").gameObject;
             Image icone = mask.transform.Find("IconeAvatar").GetComponent<Image>();
-            // Procura o botão no objeto principal
             Button botao = itemObj.GetComponent<Button>();
             
             Sprite spriteDoAvatar = avatarDatabase.EncontrarSpriteDoAvatarPeloID(avatarId);
@@ -77,7 +75,6 @@ public class PerfilManager : MonoBehaviour
                 icone.sprite = spriteDoAvatar;
             }
             
-            // Adiciona a função de equipar diretamente ao clique do botão
             int idDoAvatarAtual = avatarId;
             botao.onClick.AddListener(() => EquiparAvatar(idDoAvatarAtual));
         }
@@ -85,21 +82,12 @@ public class PerfilManager : MonoBehaviour
         painelAlterarAvatar.SetActive(true);
     }
 
-    // Chamado diretamente pelo clique em um ícone de avatar na grade
     public void EquiparAvatar(int avatarId)
     {
         Debug.Log($"Equipando o avatar {avatarId}...");
-
-        // 1. Atualiza o ID do avatar equipado no cache local
         PlayerDataManager.Instance.Dados.AvatarEquipadoID = avatarId;
-
-        // 2. Salva a alteração na nuvem
         PlayerDataManager.Instance.SalvarDadosNoFirebase();
-
-        // 3. Atualiza a imagem principal na tela de perfil
         AtualizarAvatarPrincipal();
-
-        // 4. Fecha o painel de seleção
         painelAlterarAvatar.SetActive(false);
     }
 

@@ -15,11 +15,11 @@ public class WordGameData : NivelDataBase
     public string fonteExplicacao;
 
     [Header("Conteúdo do Nível")]
-    public string respostaCorreta; // A palavra que deve ser formada. Ex: TURBANTE
+    public string respostaCorreta;
     public Sprite imagemDeDica;
     
     [TextArea(3, 5)]
-    public string textoDaPergunta; // A pergunta que o avatar faz.
+    public string textoDaPergunta;
 
     [Header("Letras")]
     [Tooltip("Todas as letras que aparecerão para o jogador, incluindo as corretas e as extras. Ex: TURBANTEIUJB")]

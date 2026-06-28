@@ -4,11 +4,9 @@ using Firebase.Firestore;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 
-// [FirestoreData] diz ao Firebase que esta classe pode ser convertida.
 [FirestoreData]
 public class PlayerData
 {
-    // [FirestoreProperty] marca cada campo que deve ser salvo/lido do banco de dados.
     [FirestoreProperty]
     public string Apelido { get; set; }
     [FirestoreProperty]
@@ -20,19 +18,15 @@ public class PlayerData
     [FirestoreProperty]
     public Dictionary<string, long> PontuacoesPorNivel { get; set; }
     
-    // Antiga pontuação total. Pode ser mantida por compatibilidade ou removida
-    // se você fizer uma migração de dados.
     [FirestoreProperty]
     public long PontuacaoMaximaTotal { get; set; }
 
-    // --- NOVOS CAMPOS PARA RANKING ---
     [FirestoreProperty]
     public long PontuacaoTotalQuiz { get; set; }
     [FirestoreProperty]
     public long PontuacaoTotalPuzzle { get; set; }
     [FirestoreProperty]
     public long PontuacaoTotalWordGame { get; set; }
-    // ---------------------------------
 
     [FirestoreProperty]
     public int QuantidadeDica { get; set; }
@@ -49,8 +43,6 @@ public class PlayerData
     
     public PlayerData() 
     {
-        // Inicializa os novos campos para evitar problemas com valores nulos
-        // ao criar novos jogadores.
         PontuacoesPorNivel = new Dictionary<string, long>();
         AvataresPossuidos = new List<int>();
         PontuacaoTotalQuiz = 0;
@@ -63,7 +55,7 @@ public class PlayerDataManager : MonoBehaviour
 {
     public static PlayerDataManager Instance { get; private set; }
 
-    public PlayerData Dados { get; set; } // Permitimos a escrita para a função de logout
+    public PlayerData Dados { get; set; }
     private DocumentReference docRef;
     private bool isDataLoaded = false;
 
@@ -95,7 +87,6 @@ public class PlayerDataManager : MonoBehaviour
         if (snapshot.Exists)
         {
             Dados = snapshot.ConvertTo<PlayerData>();
-            // Inicializa listas e dicionários se estiverem nulos
             if (Dados.PontuacoesPorNivel == null)
             {
                 Dados.PontuacoesPorNivel = new Dictionary<string, long>();
@@ -128,32 +119,24 @@ public class PlayerDataManager : MonoBehaviour
 
     public async Task CheckAndResetDailyLives()
     {
-        // 1. Pega a data atual no formato universal AAAA-MM-DD
         string dataAtual = System.DateTime.UtcNow.ToString("yyyy-MM-dd");
 
-        // 2. Pega a data do último reset que está salva nos dados do jogador
         string dataUltimoReset = Dados.UltimoResetVidas;
 
         Debug.Log($"Verificação de vidas diárias: Data Atual='{dataAtual}', Último Reset Salvo='{dataUltimoReset}'");
 
-        // 3. Compara as datas
         if (dataAtual != dataUltimoReset)
         {
-            // Se as datas forem diferentes, é um novo dia (ou o jogador nunca teve um reset)
             Debug.Log("<color=green>Novo dia detectado! Resetando as vidas do jogador.</color>");
 
-            // Reseta as vidas para 5
             Dados.Vidas = 5;
             
-            // Atualiza a data do último reset para a data de hoje
             Dados.UltimoResetVidas = dataAtual;
 
-            // Salva as alterações no Firebase
             await SalvarDadosNoFirebase();
         }
         else
         {
-            // Se as datas forem iguais, as vidas já foram resetadas hoje.
             Debug.Log("As vidas já foram resetadas hoje. Nenhuma ação necessária.");
         }
     }

@@ -11,13 +11,12 @@ public class PecaArrastavel : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     public Transform paiOriginal { get; private set; }    
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
-    private Canvas canvasPrincipal; // Referência para o Canvas principal
+    private Canvas canvasPrincipal;
 
     void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
         canvasGroup = GetComponent<CanvasGroup>();
-        // Encontra o Canvas principal na cena
         canvasPrincipal = GetComponentInParent<Canvas>();
     }
 
@@ -32,7 +31,6 @@ public class PecaArrastavel : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
 
     public void OnDrag(PointerEventData eventData)
     {
-        // Converte a posição do rato para a posição local do Canvas
         rectTransform.anchoredPosition += eventData.delta / canvasPrincipal.scaleFactor;
     }
 
@@ -40,7 +38,6 @@ public class PecaArrastavel : MonoBehaviour, IBeginDragHandler, IDragHandler, IE
     {
         itemSendoArrastado = null;
         
-        // Se a peça não foi solta num novo slot válido, ela volta para casa
         if (transform.parent == canvasPrincipal.transform)
         {
             transform.SetParent(paiOriginal);

@@ -6,12 +6,12 @@ using Firebase.Auth;
 using Firebase.Firestore;
 using System.Threading.Tasks;
 using System.Collections.Generic;
-using System.Text.RegularExpressions; // <- para validar e-mail
+using System.Text.RegularExpressions;
 
 public class AuthManager : MonoBehaviour
 {
     [Header("Configurações")]
-    public float tempoMinimoCarregamento = 5.0f; // Duração mínima em segundos
+    public float tempoMinimoCarregamento = 5.0f;
 
     [Header("Firebase")]
     private FirebaseAuth auth;
@@ -43,14 +43,11 @@ public class AuthManager : MonoBehaviour
 
     void Start()
     {
-        // Configura restrições dos InputFields (idade, e-mail, etc.)
         ConfigurarInputs();
 
-        // Garante que os painéis comecem em um estado conhecido
         MostrarPainelLogin();
         if (painelCarregamento != null) painelCarregamento.SetActive(false);
 
-        // Apenas inicializa as variáveis do Firebase
         FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task => {
             var dependencyStatus = task.Result;
             if (dependencyStatus == DependencyStatus.Available)
@@ -140,7 +137,6 @@ public class AuthManager : MonoBehaviour
 
     #region Funções auxiliares
 
-    // Verifica conexão com a internet e mostra mensagem no TextMeshPro
     private bool VerificarInternetEExibirMensagem(TMP_Text textoFeedback)
     {
         if (Application.internetReachability == NetworkReachability.NotReachable)
@@ -157,13 +153,11 @@ public class AuthManager : MonoBehaviour
         return true;
     }
 
-    // Validação simples de e-mail (formato básico)
     private bool EmailEhValido(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
             return false;
 
-        // Regex simples para validar estrutura de e-mail
         const string padrao = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
         return Regex.IsMatch(email, padrao);
     }
@@ -183,21 +177,18 @@ public class AuthManager : MonoBehaviour
             return;
         }
 
-        // 🔹 Valida formato do e-mail
         if (!EmailEhValido(emailRegistroInput.text))
         {
             textoFeedbackRegistro.text = "Digite um e-mail válido.";
             return;
         }
 
-        // 🔹 Valida idade (já está limitado a 3 dígitos, mas garantimos aqui)
         if (!int.TryParse(idadeRegistroInput.text, out int idade) || idade < 0)
         {
             textoFeedbackRegistro.text = "Digite uma idade válida.";
             return;
         }
 
-        // 🔹 Verifica conexão antes de chamar o Firebase
         if (!VerificarInternetEExibirMensagem(textoFeedbackRegistro))
             return;
 
@@ -234,14 +225,12 @@ public class AuthManager : MonoBehaviour
             return;
         }
 
-        // 🔹 Valida formato do e-mail
         if (!EmailEhValido(emailLoginInput.text))
         {
             textoFeedbackLogin.text = "Digite um e-mail válido.";
             return;
         }
 
-        // 🔹 Verifica conexão antes de chamar o Firebase
         if (!VerificarInternetEExibirMensagem(textoFeedbackLogin))
             return;
 
@@ -274,7 +263,6 @@ public class AuthManager : MonoBehaviour
             return;
         }
 
-        // Idade do visitante é opcional? Se quiser obrigatória, descomenta o bloco abaixo:
         if (!string.IsNullOrEmpty(idadeVisitanteInput.text))
         {
             if (!int.TryParse(idadeVisitanteInput.text, out int idadeTemp) || idadeTemp < 0)
@@ -284,7 +272,6 @@ public class AuthManager : MonoBehaviour
             }
         }
 
-        // 🔹 Verifica conexão antes do login anônimo
         if (!VerificarInternetEExibirMensagem(textoFeedbackVisitante))
             return;
 
@@ -335,7 +322,6 @@ public class AuthManager : MonoBehaviour
         await docRef.SetAsync(dadosIniciais);
     }
 
-    // Função auxiliar para traduzir os erros mais comuns do Firebase
     private string ObterMensagemDeErro(FirebaseException ex)
     {
         AuthError errorCode = (AuthError)ex.ErrorCode;

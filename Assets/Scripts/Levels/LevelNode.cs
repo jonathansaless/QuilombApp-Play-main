@@ -16,8 +16,6 @@ public class LevelNode : MonoBehaviour
         levelNumberText.text = (levelIndex + 1).ToString();
         button.onClick.AddListener(onClickAction);
 
-        // Aqui você irá definir as cores/sprites com base no status
-        // Este é um exemplo, você pode criar variáveis públicas de cor para configurar no Inspector
         switch (status)
         {
             case NivelStatus.Concluido:

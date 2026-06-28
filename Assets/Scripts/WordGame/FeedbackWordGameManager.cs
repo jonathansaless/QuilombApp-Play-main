@@ -29,7 +29,7 @@ public class FeedbackWordGameManager : MonoBehaviour
 
     [Header("Navegação - Retornar (WORDGAME)")]
     [SerializeField] private string cenaNiveis = "CenaNiveis";
-    [SerializeField] private ModoDeJogoData modoWordGameData; // <- arraste aqui o ScriptableObject do WordGame
+    [SerializeField] private ModoDeJogoData modoWordGameData;
 
     private string ultimaCenaJogada;
 

@@ -6,7 +6,7 @@ public class QuizData : NivelDataBase
 {
     [Header("Configuração do Nível")]
     [Tooltip("Tempo limite para o quiz em segundos (ex: 300 para 5 minutos)")]
-    public float tempoLimiteEmSegundos = 300f; // Ex: 5 minutos por padrão
+    public float tempoLimiteEmSegundos = 300f;
 
     [Header("Conteúdo do Quiz")]
     public List<Pergunta> listaDePerguntas;

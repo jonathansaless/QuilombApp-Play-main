@@ -29,7 +29,7 @@ public class FeedbackManager : MonoBehaviour
 
     [Header("Navegação - Retornar (QUIZ)")]
     [SerializeField] private string cenaNiveis = "CenaNiveis";
-    [SerializeField] private ModoDeJogoData modoQuizData; // <- arraste aqui o ScriptableObject do Quiz
+    [SerializeField] private ModoDeJogoData modoQuizData;
 
     private string ultimaCenaJogada;
 
@@ -122,7 +122,7 @@ public class FeedbackManager : MonoBehaviour
         else
         {
             Debug.LogError("Não foi possível encontrar a última cena jogada! Voltando aos níveis do Quiz.");
-            RetornarAoMenu(); // cai no método abaixo (que agora volta aos níveis)
+            RetornarAoMenu();
         }
     }
 

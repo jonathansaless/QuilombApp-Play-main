@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 public class LetraArrastavel : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public static GameObject itemSendoArrastado;
-    public char letra; // A letra que este objeto representa
+    public char letra;
 
     public Transform paiOriginal { get; private set; }    
     private CanvasGroup canvasGroup;

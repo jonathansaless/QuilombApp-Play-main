@@ -36,8 +36,8 @@ public class WordGameManager : MonoBehaviour
     public GameObject painelConfirmacaoReiniciar;
 
     [Header("Modal - Overlay e Bloqueio")]
-    public Button botaoOverlayModal;        // overlay fullscreen
-    public CanvasGroup gameplayCanvasGroup; // CanvasGroup do conteúdo do jogo (SEM os painéis/overlay)
+    public Button botaoOverlayModal;      
+    public CanvasGroup gameplayCanvasGroup;
 
     private int movimentos = 0;
     private float tempoInicioJogo;
@@ -166,7 +166,7 @@ public class WordGameManager : MonoBehaviour
     public void LetraMovida()
     {
         if (!jogoAtivo) return;
-        if (painelModalAtual != null) return; // ✅ extra
+        if (painelModalAtual != null) return;
 
         movimentos++;
         textoMovimentos.text = $"Nº de Movimentos: {movimentos} / {nivelAtual.NumeroMaxMovimentos}";

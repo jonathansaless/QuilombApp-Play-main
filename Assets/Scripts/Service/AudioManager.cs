@@ -28,10 +28,8 @@ public class AudioManager : MonoBehaviour, IPointerDownHandler
         }
     }
 
-    // Start é chamado um pouco depois do Awake, garantindo que tudo esteja pronto
     void Start()
     {
-        // Carrega os volumes salvos assim que o jogo inicia
         CarregarVolumesSalvos();
     }
     

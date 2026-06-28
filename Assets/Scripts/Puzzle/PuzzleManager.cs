@@ -34,8 +34,8 @@ public class PuzzleManager : MonoBehaviour
     public GameObject painelConfirmacaoReiniciar;
 
     [Header("Modal - Overlay e Bloqueio")]
-    public Button botaoOverlayModal;        // overlay fullscreen (Button + Image transparente)
-    public CanvasGroup gameplayCanvasGroup; // CanvasGroup do conteúdo do jogo (SEM os painéis/overlay)
+    public Button botaoOverlayModal;
+    public CanvasGroup gameplayCanvasGroup;
 
     private int movimentos = 0;
     private float tempoInicioPuzzle;
@@ -66,7 +66,7 @@ public class PuzzleManager : MonoBehaviour
         }
 
         ConfigurarOverlay();
-        FecharPainelConfirmacao(); // garante fechado e jogo interativo
+        FecharPainelConfirmacao();
 
         AtualizarHUD();
         InicializarPuzzle();
@@ -91,7 +91,7 @@ public class PuzzleManager : MonoBehaviour
         {
             botaoOverlayModal.gameObject.SetActive(false);
             botaoOverlayModal.onClick.RemoveAllListeners();
-            botaoOverlayModal.onClick.AddListener(FecharPainelConfirmacao); // ✅ clique fora fecha modal
+            botaoOverlayModal.onClick.AddListener(FecharPainelConfirmacao);
         }
     }
 
@@ -106,7 +106,6 @@ public class PuzzleManager : MonoBehaviour
     {
         if (painel == null) return;
 
-        // fecha qualquer outro
         if (painelConfirmacaoSair != null) painelConfirmacaoSair.SetActive(false);
         if (painelConfirmacaoReiniciar != null) painelConfirmacaoReiniciar.SetActive(false);
 
@@ -115,7 +114,6 @@ public class PuzzleManager : MonoBehaviour
 
         if (botaoOverlayModal != null) botaoOverlayModal.gameObject.SetActive(true);
 
-        // pausa e bloqueia gameplay
         jogoPausado = true;
         tempoInicioPausa = Time.time;
         SetGameplayInterativo(false);
@@ -166,7 +164,7 @@ public class PuzzleManager : MonoBehaviour
     public void PecaMovida(GameObject peca, SlotDePeca novoSlot)
     {
         if (!jogoAtivo) return;
-        if (painelModalAtual != null) return; // ✅ extra: se modal aberto, ignora
+        if (painelModalAtual != null) return;
 
         PecaArrastavel pecaArrastavel = peca.GetComponent<PecaArrastavel>();
 
@@ -261,7 +259,6 @@ public class PuzzleManager : MonoBehaviour
 
     public void FecharPainelConfirmacao()
     {
-        // despausa e acumula tempo de pausa
         if (jogoPausado)
         {
             tempoPausadoAcumulado += Time.time - tempoInicioPausa;
@@ -275,7 +272,6 @@ public class PuzzleManager : MonoBehaviour
 
         if (botaoOverlayModal != null) botaoOverlayModal.gameObject.SetActive(false);
 
-        // reativa gameplay
         SetGameplayInterativo(true);
     }
 

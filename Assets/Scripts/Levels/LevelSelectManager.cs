@@ -30,10 +30,8 @@ public class LevelSelectManager : MonoBehaviour
 
     void Awake() 
     {
-        // Atualiza a NavBar com os dados do jogador
         AtualizarNavBar();
 
-        // Lógica de carregamento dinâmico
         if (GameDataHolder.ModoDeJogoParaCarregar != null)
         {
             modoDeJogo = GameDataHolder.ModoDeJogoParaCarregar;
@@ -131,18 +129,13 @@ public class LevelSelectManager : MonoBehaviour
 
     public void SelecionarNivel(NivelDataBase nivelData)
     {
-        // --- NOVA VERIFICAÇÃO DE VIDAS ---
-        // Primeiro, verifica se o jogador tem vidas suficientes para jogar.
-        if (PlayerDataManager.Instance.Dados.Vidas < 1)
+       if (PlayerDataManager.Instance.Dados.Vidas < 1)
         {
-            // Se não tiver vidas, mostra o painel e impede a transição de cena.
             Debug.Log("Jogador sem vidas. Exibindo painel de aviso.");
             if (painelSemVidas != null) painelSemVidas.SetActive(true);
             return; // Encerra a função aqui.
         }
-        // --- FIM DA VERIFICAÇÃO ---
 
-        // Se o jogador tiver vidas, o código continua normalmente.
         Debug.Log("Carregando nível: " + nivelData.idDoNivel);
         GameDataHolder.NivelParaCarregar = nivelData;
         SceneManager.LoadScene(modoDeJogo.nomeDaCena);
@@ -150,26 +143,21 @@ public class LevelSelectManager : MonoBehaviour
     
     private IEnumerator ForceScrollToBottom()
     {
-        // Garante que o Canvas Group esteja invisível no início
         if (scrollViewCanvasGroup != null)
         {
             scrollViewCanvasGroup.alpha = 0;
         }
 
-        // Espera um frame para o Vertical Layout Group calcular o tamanho do Content.
         yield return new WaitForEndOfFrame();
 
-        // Força a posição da barra de rolagem vertical para o fundo (valor 0).
         if (scrollView != null)
         {
             scrollView.verticalNormalizedPosition = 0f;
         }
 
-        // Agora que está na posição certa, torna o ScrollView visível instantaneamente.
         if (scrollViewCanvasGroup != null)
         {
             scrollViewCanvasGroup.alpha = 1;
-            // Reativa a interatividade
             scrollViewCanvasGroup.interactable = true;
             scrollViewCanvasGroup.blocksRaycasts = true;
         }
