@@ -22,4 +22,4 @@ O QuilombApp Play oferece diversas formas de aprender e se divertir:
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a Licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está licenciado sob a Licença PolyForm Noncommercial 1.0.0. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
